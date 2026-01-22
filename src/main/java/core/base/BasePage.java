@@ -1,10 +1,11 @@
 package core.base;
 
+import com.codeborne.selenide.Condition;
 import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
 
 import static com.codeborne.selenide.Condition.visible;
-import static com.codeborne.selenide.Selenide.$;
+import static com.codeborne.selenide.Selenide.*;
 
 public class BasePage {
 
@@ -17,6 +18,15 @@ public class BasePage {
     @Step("Выполняем поиск по сайту с запросом: {query}")
     public void search(String query) {
         searchField.shouldBe(visible).setValue(query).pressEnter(); }
+
+    @Step("Выбираем результат поиска по запросу: {query} ")
+    public void selectSearchResult(String query) {
+        searchField.shouldBe(visible).click();
+        searchField.shouldBe(visible).setValue(query);
+        SelenideElement searchItem = $$x("//a[contains(@class,'suggest-item__zd7xg')]")
+                .findBy(Condition.text("тестировщик"));
+        searchItem.shouldBe(visible).click();
+    }
 
     @Step("Открываем VK Services")
     public void openVkServices() { vkServices.shouldBe(visible).click(); }

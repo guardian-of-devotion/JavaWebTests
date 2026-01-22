@@ -12,9 +12,12 @@ import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selenide.*;
 
 public class LoginPage extends BasePage {
+    private SelenideElement searchField = $("[name='st.query']");
+
     private SelenideElement emailField = $("[name='st.email']");
     private SelenideElement passwordField = $("[name='st.password']");
     private SelenideElement loginButton = $x("//button[.//span[text()='Войти']]");
+    private SelenideElement loginByQRButton = $x("//button[@label='Войти по QR-коду']");
     private SelenideElement forgotPasswordButton =$x("//button[text()='Не получается войти?']");
     private SelenideElement registrationButton = $x("//button[.//span[text()='Зарегистрироваться']]");
 
@@ -37,9 +40,11 @@ public class LoginPage extends BasePage {
 
     @Step("Проверяем видимость всех элементов страницы")
     private void verifyPageElements() {
+        searchField.shouldBe(visible);
         emailField.shouldBe(visible);
         passwordField.shouldBe(visible);
         loginButton.shouldBe(visible);
+        loginByQRButton.shouldBe(visible);
         forgotPasswordButton.shouldBe(visible);
         registrationButton.shouldBe(visible);
         vkButton.shouldBe(visible);
@@ -115,6 +120,9 @@ public class LoginPage extends BasePage {
     public void openForgotPasswordPage() {
         forgotPasswordButton.shouldBe(visible).click();
     }
+
+    @Step("Переходим на вход по QR-коду")
+    public void goToLoginByQRCode() { loginByQRButton.shouldBe(visible).click(); }
 
     @Step("Нажимаем на 'Восстановить'")
     public void goToRecovery() {
