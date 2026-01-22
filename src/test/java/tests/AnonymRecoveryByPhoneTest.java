@@ -8,7 +8,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static com.codeborne.selenide.Selenide.open;
-import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class AnonymRecoveryByPhoneTest extends BaseTest {
@@ -39,5 +38,8 @@ public class AnonymRecoveryByPhoneTest extends BaseTest {
         String expectedMainTitleText = "Укажите телефон";
         String actualMainTitleText = anonymRecoveryByPhonePage.getMainTitleText();
         assertEquals(expectedMainTitleText, actualMainTitleText, "Заголовок не совпадает");
+
+        String countryCode = anonymRecoveryByPhonePage.selectCountryByName("Россия");
+        assertEquals("+7", countryCode, "Код страны не совпадает с ожидаемым");
     }
 }
