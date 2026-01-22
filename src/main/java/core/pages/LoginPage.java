@@ -28,6 +28,9 @@ public class LoginPage extends BasePage {
     private SelenideElement noPasswordError = $x("//span[text()='Введите пароль']");
     private SelenideElement wrongCredentialsError = $x("//span[text()='Неправильно указан логин и/или пароль']");
 
+    private SelenideElement goToRecoveryButton = $x("//span[.//span[text()='Восстановить']]");
+
+
     {
         verifyPageElements();
     }
@@ -83,6 +86,17 @@ public class LoginPage extends BasePage {
         loginButton.shouldBe(visible).click();
     }
 
+    @Step("Вводим пароль: {password}")
+    public void setPassword(String password) {
+        passwordField.shouldBe(visible).click();
+        passwordField.shouldBe(visible).sendKeys(password);
+    }
+
+    @Step("Нажимаем на кнопку Войти")
+    public void clickLogin() {
+        loginButton.shouldBe(visible).click();
+    }
+
     @Step("Пытаемся войти на сайт только с логином")
     public void loginWithEmailOnly(String email) {
         emailField.shouldBe(clickable).click();
@@ -100,6 +114,11 @@ public class LoginPage extends BasePage {
     @Step("Переходим на страницу восстановления пароля")
     public void openForgotPasswordPage() {
         forgotPasswordButton.shouldBe(visible).click();
+    }
+
+    @Step("Нажимаем на 'Восстановить'")
+    public void goToRecovery() {
+        goToRecoveryButton.shouldBe(visible).click();
     }
 
     @Step("Переходим на страницу регистрации")

@@ -9,7 +9,7 @@ import static com.codeborne.selenide.Selenide.open;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-public class LoginWithoutPassword extends BaseTest {
+public class LoginWithoutEmailTest extends BaseTest {
     private static LoginPage loginPage;
 
     @BeforeEach
@@ -21,17 +21,16 @@ public class LoginWithoutPassword extends BaseTest {
     }
 
     @Test
-    public void noPasswordTest() {
-        // Попытка входа только с логином
-        loginPage.loginWithEmailOnly("username");
+    public void noEmailTest() {
+        // Попытка входа только с паролем
+        loginPage.loginWithPasswordOnly("password");
 
         // Проверка наличия сообщения об ошибке
-        assertTrue(loginPage.isPasswordErrorMessageVisible(), "Сообщение об ошибке входа не отображается");
+        assertTrue(loginPage.isLoginErrorMessageVisible(), "Сообщение об ошибке входа не отображается");
 
         // Проверка текста сообщения об ошибке
-        String expectedErrorMessage = "Введите пароль";
-        String actualErrorMessage = loginPage.getPasswordErrorMessageText();
+        String expectedErrorMessage = "Введите логин";
+        String actualErrorMessage = loginPage.getLoginErrorMessageText();
         assertEquals(expectedErrorMessage, actualErrorMessage, "Текст сообщения об ошибке не совпадает");
     }
-
 }

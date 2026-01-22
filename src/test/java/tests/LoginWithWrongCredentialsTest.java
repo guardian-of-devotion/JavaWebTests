@@ -9,7 +9,7 @@ import static com.codeborne.selenide.Selenide.open;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-public class LoginWithWrongCredentials extends BaseTest {
+public class LoginWithWrongCredentialsTest extends BaseTest {
     private static LoginPage loginPage;
 
     @BeforeEach
