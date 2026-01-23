@@ -1,8 +1,8 @@
-package tests;
+package tests.web;
 
 import com.codeborne.selenide.WebDriverRunner;
 import core.base.BaseTest;
-import core.pages.LoginPage;
+import core.pages.web.LoginPage;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

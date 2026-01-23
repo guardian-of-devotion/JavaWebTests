@@ -1,7 +1,7 @@
-package tests;
+package tests.web;
 
 import core.base.BaseTest;
-import core.pages.LoginPage;
+import core.pages.web.LoginPage;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -9,7 +9,7 @@ import static com.codeborne.selenide.Selenide.open;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-public class LoginWithWrongCredentialsTest extends BaseTest {
+public class LoginWithoutPasswordTest extends BaseTest {
     private static LoginPage loginPage;
 
     @BeforeEach
@@ -17,20 +17,21 @@ public class LoginWithWrongCredentialsTest extends BaseTest {
         open(baseUrl);
         // Принятие cookies
         loginPage = new LoginPage();
-       // loginPage.acceptCookie();
+        // loginPage.acceptCookie();
     }
 
     @Test
-    public void loginWithWrongCredentials() {
+    public void noPasswordTest() {
         // Попытка входа только с логином
-        loginPage.login("username", "password");
+        loginPage.loginWithEmailOnly("username");
 
         // Проверка наличия сообщения об ошибке
-        assertTrue(loginPage.isWrongCredentialsErrorVisible(), "Сообщение об ошибке входа не отображается");
+        assertTrue(loginPage.isPasswordErrorMessageVisible(), "Сообщение об ошибке входа не отображается");
 
         // Проверка текста сообщения об ошибке
-        String expectedErrorMessage = "Неправильно указан логин и/или пароль";
-        String actualErrorMessage = loginPage.getWrongCredentialsErrorMessageText();
+        String expectedErrorMessage = "Введите пароль";
+        String actualErrorMessage = loginPage.getPasswordErrorMessageText();
         assertEquals(expectedErrorMessage, actualErrorMessage, "Текст сообщения об ошибке не совпадает");
     }
+
 }

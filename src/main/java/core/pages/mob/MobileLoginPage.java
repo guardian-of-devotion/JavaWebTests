@@ -1,30 +1,27 @@
-package core.pages;
+package core.pages.mob;
 
-import com.codeborne.selenide.Condition;
 import com.codeborne.selenide.SelenideElement;
 import core.base.BasePage;
 import io.qameta.allure.Step;
 
-import java.time.Duration;
-
 import static com.codeborne.selenide.Condition.clickable;
 import static com.codeborne.selenide.Condition.visible;
-import static com.codeborne.selenide.Selenide.*;
+import static com.codeborne.selenide.Selenide.$;
+import static com.codeborne.selenide.Selenide.$x;
 
-public class LoginPage extends BasePage {
-    private SelenideElement searchField = $("[name='st.query']");
+public class MobileLoginPage extends BasePage {
+    private SelenideElement searchButton = $("[class = 'base-button_target']");
 
     private SelenideElement emailField = $("[name='st.email']");
     private SelenideElement passwordField = $("[name='st.password']");
     private SelenideElement loginButton = $x("//button[.//span[text()='Войти']]");
-    private SelenideElement loginByQRButton = $x("//button[@label='Войти по QR-коду']");
     private SelenideElement forgotPasswordButton =$x("//button[text()='Не получается войти?']");
-    private SelenideElement registrationButton = $x("//button[.//span[text()='Зарегистрироваться']]");
+    private SelenideElement registrationButton = $x("//button[.//span[text()='Регистрация']]");
 
     // Локаторы для кнопок соцсетей
-    private SelenideElement vkButton = $("[data-l='t,vkc']");
-    private SelenideElement mailRuButton = $("[data-l='t,mailru']");
-    private SelenideElement yandexButton = $("[data-l='t,yandex']");
+    private SelenideElement vkButton = $("[class='base-button_target __oauth-vkconnect']");
+    private SelenideElement mailRuButton = $("[class='base-button_target __oauth-mailru']");
+    private SelenideElement yandexButton = $("[class='base-button_target __oauth-yandex']");
 
     // Локаторы для элемента с сообщением об ошибке входа
     private SelenideElement noLoginError = $x("//span[text()='Введите логин']");
@@ -33,6 +30,7 @@ public class LoginPage extends BasePage {
 
     private SelenideElement goToRecoveryButton = $x("//span[.//span[text()='Восстановить']]");
 
+//    private SelenideElement antiRobotButton = $(".vkc__Checkbox-module__Checkbox__iconBlock");
 
     {
         verifyPageElements();
@@ -40,11 +38,10 @@ public class LoginPage extends BasePage {
 
     @Step("Проверяем видимость всех элементов страницы")
     private void verifyPageElements() {
-        searchField.shouldBe(visible);
+        searchButton.shouldBe(visible);
         emailField.shouldBe(visible);
         passwordField.shouldBe(visible);
         loginButton.shouldBe(visible);
-        loginByQRButton.shouldBe(visible);
         forgotPasswordButton.shouldBe(visible);
         registrationButton.shouldBe(visible);
         vkButton.shouldBe(visible);
@@ -102,6 +99,11 @@ public class LoginPage extends BasePage {
         loginButton.shouldBe(visible).click();
     }
 
+//    @Step("Проходим защиту от робота")
+//    public void clickAntiRobot() {
+//        antiRobotButton.shouldBe(visible).setSelected(true);
+//    }
+
     @Step("Пытаемся войти на сайт только с логином")
     public void loginWithEmailOnly(String email) {
         emailField.shouldBe(clickable).click();
@@ -120,9 +122,6 @@ public class LoginPage extends BasePage {
     public void openForgotPasswordPage() {
         forgotPasswordButton.shouldBe(visible).click();
     }
-
-    @Step("Переходим на вход по QR-коду")
-    public void goToLoginByQRCode() { loginByQRButton.shouldBe(visible).click(); }
 
     @Step("Нажимаем на 'Восстановить'")
     public void goToRecovery() {

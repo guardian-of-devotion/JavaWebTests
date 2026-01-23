@@ -1,16 +1,16 @@
-package tests;
+package tests.web;
 
 import core.base.BaseTest;
-import core.pages.AnonymRecoveryByPhonePage;
-import core.pages.AnonymRecoveryPage;
-import core.pages.LoginPage;
+import core.pages.web.AnonymRecoveryByPhonePage;
+import core.pages.web.AnonymRecoveryPage;
+import core.pages.web.LoginPage;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static com.codeborne.selenide.Selenide.open;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-public class AnonymRecoveryWrongPhoneMessageText extends BaseTest {
+public class AnonymRecoveryWrongPhoneMessageTest extends BaseTest {
     private static LoginPage loginPage;
     private static AnonymRecoveryPage anonymRecoveryPage;
     private static AnonymRecoveryByPhonePage anonymRecoveryByPhonePage;

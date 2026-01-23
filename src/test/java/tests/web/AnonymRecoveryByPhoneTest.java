@@ -1,9 +1,10 @@
-package tests;
+package tests.web;
 
 import core.base.BaseTest;
-import core.pages.AnonymRecoveryByPhonePage;
-import core.pages.AnonymRecoveryPage;
-import core.pages.LoginPage;
+import core.pages.web.AnonymRecoveryByPhonePage;
+import core.pages.web.AnonymRecoveryPage;
+import core.pages.web.LoginPage;
+import io.qameta.allure.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -21,6 +22,10 @@ public class AnonymRecoveryByPhoneTest extends BaseTest {
         loginPage = new LoginPage();
     }
 
+    @Epic("Восстановление аккаунта")
+    @Feature("Восстановление по номеру телефона")
+    @Description("Данный тест проверяет процесс восстановления аккаунта по номеру телефона")
+    @Severity(SeverityLevel.CRITICAL)
     @Test
     public void anonymRecoveryByPhoneTest() {
         loginPage.login("incorrectUser", "incorrectPassword");

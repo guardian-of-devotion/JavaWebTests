@@ -1,4 +1,4 @@
-package core.pages;
+package core.pages.web;
 
 import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
@@ -27,6 +27,17 @@ public class AnonymRecoveryByEmailPage {
     @Step("Получаем содержание заголовка")
     public String getMainTitleText() {
         return mainTitle.shouldBe(visible).getText();
+    }
+
+    @Step("Заполняем поле почты")
+    public void fillEmailField(String email) {
+        emailField.shouldBe(visible).click();
+        emailField.shouldBe(visible).sendKeys(email);
+    }
+
+    @Step("Нажимаем на кнопку отправки кода")
+    public void getCode() {
+        getCodeButton.shouldBe(visible).click();
     }
 
     @Step("Получаем содержание подзаголовка")
